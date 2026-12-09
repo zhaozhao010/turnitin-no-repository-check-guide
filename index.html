@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 英文论文 Turnitin 查重与 AI 率（蓝标/紫标）自查实操指南</title>
+  <meta name="description" content="英文 Essay、Dissertation 与 SCI/EI 投稿前的 Turnitin 自查流程。核验 No Repository 不收录设置、读懂 Similarity 和 AI Writing 双报告、辨别旧版蓝标紫标与新版星号，并核对手稿留存和人工精修流程。">
+  <link rel="canonical" href="https://zhaozhao010.github.io/turnitin-no-repository-check-guide/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "No Repository 会影响查重结果吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No Repository 控制这份稿件是否进入比对库。Similarity 仍会按作业选定的比对来源和过滤项出报告。比较两次结果时先对照库范围、过滤项和稿件版本。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "正式提交相似度到了 100% 怎么办？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "先打开最大匹配来源，确认是不是自己之前提交的草稿。留存提交编号、时间和两版文件，请原作业教师或机构管理员核查旧稿记录和处理权限。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "新报告为什么没有紫标，*% 又是什么意思？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026 年 8 月 4 日起，新报告把旧紫标并入蓝标。*% 表示估计值高于 0% 且低于 20%，报告隐藏精确数值和高亮。课程或期刊的 AI 审查按各自政策执行。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "为什么只有 Similarity，没有 AI Writing？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "先核实提交端是否启用了 AI 检测，再检查文件是否有至少 300 词可提取的英文长篇正文、全文是否在 30,000 词以内，文件是否小于 100 MB。扫描 PDF 先检查文本层。"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbfaf7;
+      --ink: #1a2a39;
+      --muted: #475c6c;
+      --accent: #15577a;
+      --rule: #ccd9df;
+      --tint: #eff5f7;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.75; }
+    h1, h2, h3, p, ol { margin-block: 0; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    p, li, th, td { overflow-wrap: anywhere; }
+    .wrap { width: min(100% - 3rem, 58rem); margin-inline: auto; }
+    .skip { position: absolute; top: 1rem; left: 1rem; transform: translateY(-200%); }
+    .skip:focus { transform: translateY(0); background: white; padding: .4rem .8rem; }
+
+    header { background: #122d3d; color: #f5f9fb; padding-block: clamp(2.4rem, 7vw, 5rem) 0; }
+    h1, h2 { font-family: var(--serif); line-height: 1.25; text-wrap: balance; }
+    h1 { max-width: 21em; font-size: clamp(1.85rem, 4.7vw, 3.55rem); }
+    .intro { max-width: 48rem; margin-top: 1.25rem; color: #dae7ed; }
+    header a { color: #d1edf8; }
+    header .sources { color: #dae7ed; }
+    nav { margin-top: 1.75rem; padding-block: .85rem; border-top: 1px solid #67808d; }
+    nav ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; column-gap: 1.5rem; row-gap: .2rem; }
+    nav a { display: inline-block; padding: .24rem 0; font-size: .95rem; }
+
+    main { padding-block: 1rem 2.2rem; }
+    section { padding-block: clamp(1.8rem, 5vw, 3.3rem); }
+    section + section { border-top: 1px solid var(--rule); }
+    h2 { font-size: clamp(1.55rem, 3.2vw, 2.1rem); }
+    h3 { margin-block: 1.15rem .35rem; font-size: 1.06rem; line-height: 1.45; }
+    p + p { margin-top: .75rem; }
+    .sources { margin-top: .65rem; color: var(--muted); font-size: .91rem; }
+    ol { padding-left: 1.45em; }
+    li + li { margin-top: .55rem; }
+    nav li + li { margin-top: 0; }
+
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 1.15rem; font-size: .95rem; line-height: 1.6; }
+    col:first-child { width: 19%; }
+    caption { text-align: left; font-weight: 650; padding-bottom: .4rem; }
+    th, td { border: 1px solid var(--rule); padding: .65rem .8rem; text-align: left; vertical-align: top; }
+    thead th, tbody th { background: var(--tint); }
+    .blue { color: #075580; }
+    .purple { color: #67398b; }
+    code { font-size: .94em; }
+
+    .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6rem; }
+    .faq-grid article { border-bottom: 1px solid var(--rule); padding-block: .9rem 1rem; }
+    .faq-grid h3 { margin-top: 0; }
+    footer { background: var(--tint); border-top: 1px solid var(--rule); padding-block: 1.15rem; color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 37.5rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .faq-grid { grid-template-columns: minmax(0, 1fr); }
+      th, td { padding: .45rem .4rem; font-size: .875rem; }
+      col:first-child { width: 21%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap">
+      <h1>2026 英文论文 Turnitin 查重与 AI 率（蓝标/紫标）自查实操指南</h1>
+      <p class="intro">课程 Essay、毕业 Dissertation 和 SCI/EI 会议期刊投稿前，先守住三条线：<strong>不入库、双报告、保隐私</strong>。Turnitin Feedback Studio 和 Similarity 走机构授权，个人没有独立注册即用的入口。接入 Crossref Similarity Check 的出版社用 iThenticate 核查来稿。</p>
+      <p class="sources"><a href="https://guides.turnitin.com/hc/en-us/articles/37985974637453-How-to-purchase-a-Turnitin-subscription">Turnitin 授权说明</a> · <a href="https://www.crossref.org/documentation/similarity-check/">Crossref Similarity Check</a></p>
+      <nav aria-label="本页目录">
+        <ul>
+          <li><a href="#repository">不收录设置</a></li>
+          <li><a href="#reports">双报告核验</a></li>
+          <li><a href="#privacy">手稿隐私</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section id="repository" aria-labelledby="repository-heading">
+      <h2 id="repository-heading">查草稿，先确认 No Repository</h2>
+      <h3>入不入库，看作业设置</h3>
+      <p>经典作业若选 <strong>Standard Paper Repository</strong>，提交会存进全局比对库。私有机构库只供机构内比对。自查用 <strong>No Repository / Do not store the submitted papers</strong>，可以生成 Similarity 报告，草稿也不会进入比对库。Canvas、Blackboard 和 Moodle 都能接作业，上传前请教师确认当前作业的存储选项。</p>
+      <h3>终稿撞上旧稿，先追最大匹配源</h3>
+      <p>学校作业或投稿系统若能比对到已入库的同一篇草稿，重合度可能接近或达到 100%。打开最大匹配来源，记下提交编号和日期，找原作业教师或管理员核对旧稿。误入库走永久删除流程。投稿端遇到版本重合，把版本记录和来源说明交给编辑。</p>
+      <p class="sources"><a href="https://guides.turnitin.com/hc/en-us/articles/23617707787149-Optional-Standard-Classic-assignment-settings">Turnitin 作业设置</a> · <a href="https://guides.turnitin.com/hc/en-us/articles/23713493434253-Understanding-the-similarity-score-for-students">相似度案例</a> · <a href="https://guides.turnitin.com/hc/en-us/articles/23453068441613-Requesting-the-deletion-of-submissions">提交删除流程</a></p>
+    </section>
+
+    <section id="reports" aria-labelledby="reports-heading">
+      <h2 id="reports-heading">Similarity 和 AI Writing 各看什么</h2>
+      <table>
+        <caption>两份报告的核验维度</caption>
+        <colgroup><col><col><col></colgroup>
+        <thead>
+          <tr><th scope="col">维度</th><th scope="col">Similarity 重复率</th><th scope="col">AI Writing AI 率</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">怎么算</th><td>与所选网页、出版物及提交稿库比对，统计匹配文字占比。</td><td>估计可检测长篇正文里可能由 AI 生成或经 AI 工具处理的 AI 文本占比。</td></tr>
+          <tr><th scope="row">先看哪</th><td>打开最大匹配来源，辨认草稿、引文和未注明出处的复用。</td><td>看报告生成日期和图例，对照原始笔记、引文和版本记录。</td></tr>
+          <tr><th scope="row">怎么查</th><td>补足引文出处，复测保留同一比对范围和过滤设置。</td><td>低相似度的稿件也可能触发人工复核。按课程或期刊政策处理披露和复核。</td></tr>
+        </tbody>
+      </table>
+      <h3>旧版蓝标和紫标，新版统一蓝标</h3>
+      <p>旧版英文报告中，<strong class="blue">蓝标</strong>指疑似 AI 直接生成，<strong class="purple">紫标</strong>指疑似 AI 先生成、再经同义改写等工具处理。Turnitin 自 2026 年 8 月 4 日起把这两类合并为新报告的一类蓝标。<code>*%</code> 表示估计值高于 0% 且低于 20%，这个区间误判较多，报告隐藏精确数值和高亮。</p>
+      <h3>同一版稿件，核对两份 PDF</h3>
+      <p>逐份比对文件名、提交时间和可见的提交编号。只有 Similarity 时，先看渠道有没有启用 AI 检测，再确认 PDF 能否选中并复制正文。英文稿至少需要 300 词可检测的长篇正文，全篇不超过 30,000 词，文件小于 100 MB。</p>
+      <p class="sources"><a href="https://guides.turnitin.com/hc/en-us/articles/33092161932045-Release-notes-archive">旧版图例</a> · <a href="https://guides.turnitin.com/hc/en-us/articles/27251688507533-Turnitin-release-notes">新版发布记录</a> · <a href="https://guides.turnitin.com/hc/en-us/articles/22774058814093-Using-the-AI-Writing-Report">AI Writing 报告说明</a></p>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">未发表手稿，上传前查清访问和留存</h2>
+      <h3>共享 Class ID 和微信中转会多出哪些接触点</h3>
+      <p>共享班级号或入班密钥由他人管理，你无法凭班级号确认报告权限和入库设置。微信中转会在聊天记录、下载和转发里多留副本。优先查学校是否有可确认不入库的自查作业，外传前按课题组要求处理作者信息、批注和未公开数据。</p>
+      <h3>PaperAIHub 自助双报告及人工精修</h3>
+      <p>没有校内草稿入口时，可查看第三方自助渠道 <a href="https://paperaihub.com">PaperAIHub</a>。按其产品页和条款核对这四步。</p>
+      <ol>
+        <li>用接收邮箱和查单密码免注册下单，无需绑定手机号、填写真实姓名或提供学校教务账号。进入自助工作台后上传 <code>.docx</code> 或 <code>.pdf</code>。</li>
+        <li>平台称上传后自动走 Turnitin No Repository 检测，通常几分钟可下载 Similarity 与 AI Writing 两份原版 PDF。下载后核对是否对应同一版稿件。</li>
+        <li>按其隐私政策，原稿、双报告和修改稿在下载期届满后自动永久清理，最长保留 7 天。自助报告建议生成后 24 小时内保存到本地。</li>
+        <li>平台称由对应学科背景的老师人工精修，保留专业术语和原意，交付修改稿与两份 Turnitin PDF。平台服务目标是低于 20% 的 <code>*%</code> 显示区间。按课程或期刊允许的外部编辑范围下单，收稿后核对术语、数据、引用和披露要求。</li>
+      </ol>
+      <p class="sources"><a href="https://paperaihub.com/products/turnitin-ai-plagiarism-check">自助产品页</a> · <a href="https://paperaihub.com/privacy">文件清理政策</a> · <a href="https://paperaihub.com/reduce-ai">人工精修服务</a> · <a href="https://paperaihub.com/terms">服务条款</a></p>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">常见问题</h2>
+      <div class="faq-grid">
+        <article>
+          <h3>No Repository 会影响查重结果吗？</h3>
+          <p>No Repository 控制这份稿件是否进入比对库。Similarity 仍会按作业选定的比对来源和过滤项出报告。比较两次结果时先对照库范围、过滤项和稿件版本。</p>
+        </article>
+        <article>
+          <h3>正式提交相似度到了 100% 怎么办？</h3>
+          <p>先打开最大匹配来源，确认是不是自己之前提交的草稿。留存提交编号、时间和两版文件，请原作业教师或机构管理员核查旧稿记录和处理权限。</p>
+        </article>
+        <article>
+          <h3>新报告为什么没有紫标，<code>*%</code> 又是什么意思？</h3>
+          <p>2026 年 8 月 4 日起，新报告把旧紫标并入蓝标。<code>*%</code> 表示估计值高于 0% 且低于 20%，报告隐藏精确数值和高亮。课程或期刊的 AI 审查按各自政策执行。</p>
+        </article>
+        <article>
+          <h3>为什么只有 Similarity，没有 AI Writing？</h3>
+          <p>先核实提交端是否启用了 AI 检测，再检查文件是否有至少 300 词可提取的英文长篇正文、全文是否在 30,000 词以内，文件是否小于 100 MB。扫描 PDF 先检查文本层。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer><p class="wrap">2026 英文论文 Turnitin 不收录查重与人工降 AI 指南 · 访问 <a href="https://paperaihub.com">PaperAIHub（https://paperaihub.com）</a></p></footer>
+</body>
+</html>

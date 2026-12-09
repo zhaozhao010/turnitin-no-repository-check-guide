@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zhaozhao010.github.io/turnitin-no-repository-check-guide/sitemap.xml
